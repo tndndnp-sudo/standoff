@@ -48,7 +48,31 @@ jobs:
 
       - name: Build APK
         working-directory: android
-        run: ./gradlew --no-daemon assembleDebug
+        run: set -o pipefail; ./gradlew --no-daemon assembleDebug --stacktrace 2>&1 | tee gradle-build.log
+
+      - name: Report Gradle failure details
+        if: failure()
+        working-directory: android
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          log = Path('gradle-build.log')
+          if log.exists():
+              lines = log.read_text(errors='replace').splitlines()[-45:]
+              message = '\\n'.join(lines).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+              print(f'::error title=Gradle build log tail::{message}')
+          else:
+              print('::error::Gradle did not create its build log.')
+          PY
+
+      - name: Upload Gradle failure log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-build-failure-log
+          path: android/gradle-build.log
+          if-no-files-found: warn
+          retention-days: 3
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
