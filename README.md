@@ -16,7 +16,7 @@ npm run dev
 
 GitHub Actions workflow `.github/workflows/android-apk.yml` автоматически собирает debug APK при push в рабочую ветку и по ручному запуску workflow. После успешной сборки APK можно скачать в GitHub: **Actions → Build Android APK → последний запуск → Artifacts → calculator-debug-apk** (хранится 14 дней).
 
-Проект обёрнут в Capacitor. Для локальной сборки APK нужен Android Studio с Android SDK и JDK 17:
+Проект обёрнут в Capacitor. Для локальной сборки APK нужен Android Studio с Android SDK и JDK 21:
 
 ```sh
 npm install
