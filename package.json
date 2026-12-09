@@ -1,0 +1,22 @@
+{
+  "name": "calculator-notes-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Samsung-style calculator with a hidden personal notes menu",
+  "scripts": {
+    "dev": "node scripts/server.js",
+    "build": "node scripts/build.js",
+    "android:sync": "npm run build && cap sync android",
+    "android:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  },
+  "overrides": {
+    "tar": "^8.1.6"
+  }
+}

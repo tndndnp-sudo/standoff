@@ -1,0 +1,11 @@
+node_modules/
+www/
+android/.gradle/
+android/local.properties
+android/build/
+android/app/build/
+*.apk
+*.aab
+.venv/
+reference.mp4
+reference-frames.png

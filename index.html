@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Калькулятор в стиле стандартного Android-калькулятора с секретным меню заметок, целей, задач и проблем.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <title>Калькулятор</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <div class="status-bar" aria-label="Строка состояния">
+      <span class="status-time" id="status-time">22:43</span>
+      <span class="status-icons" aria-hidden="true">
+        <svg viewBox="0 0 19 14"><path d="M1 4.5a12.7 12.7 0 0 1 17 0M4 7.5a8.1 8.1 0 0 1 11 0M7.2 10.4a3.5 3.5 0 0 1 4.6 0"/><circle cx="9.5" cy="12" r=".8" class="fill"/></svg>
+        <svg viewBox="0 0 18 14"><path d="M1 4.5h2.2l2-2.2h8.4l2 2.2H17v7H1z"/><path d="M4 6h10v4H4z" class="fill"/></svg>
+        <svg viewBox="0 0 17 14"><path d="M1 4h11.5v7H1zM12.5 6h2l1.5 1.5v2h-3.5z"/><path d="M3 6h7v3H3z" class="fill"/></svg>
+      </span>
+    </div>
+
+    <header class="topbar">
+      <button class="nav-icon" id="history-open" aria-label="История вычислений" title="История">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.7 11a8.3 8.3 0 1 1 .5 4.2M3 5.5v5.8h5.8M12 7v5l3.5 2"/></svg>
+      </button>
+      <nav class="tabs" aria-label="Режим калькулятора">
+        <button class="tab active" data-tab="calculator">Калькулятор</button>
+        <button class="tab" data-tab="converter">Конвертер</button>
+      </nav>
+      <button class="nav-icon more" id="more-open" aria-label="Дополнительно" title="Дополнительно">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+      </button>
+    </header>
+
+    <section class="calculator-view" id="calculator-view" aria-label="Калькулятор">
+      <div class="display" id="display" aria-live="polite">
+        <div class="expression" id="expression"></div>
+        <div class="result" id="result">0</div>
+      </div>
+      <section class="keypad" aria-label="Клавиши калькулятора">
+        <button class="key function" data-action="clear">AC</button>
+        <button class="key function" data-action="backspace" aria-label="Удалить последний символ">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H9L2.5 12 9 4Z"/><path d="m12 9 6 6m0-6-6 6"/></svg>
+        </button>
+        <button class="key function" data-action="percent">%</button>
+        <button class="key operation" data-value="÷" aria-label="делить">÷</button>
+
+        <button class="key number" data-value="7">7</button>
+        <button class="key number" data-value="8">8</button>
+        <button class="key number" data-value="9">9</button>
+        <button class="key operation" data-value="×" aria-label="умножить">×</button>
+
+        <button class="key number" data-value="4">4</button>
+        <button class="key number" data-value="5">5</button>
+        <button class="key number" data-value="6">6</button>
+        <button class="key operation" data-value="−" aria-label="вычесть">−</button>
+
+        <button class="key number" data-value="1">1</button>
+        <button class="key number" data-value="2">2</button>
+        <button class="key number" data-value="3">3</button>
+        <button class="key operation" data-value="+" aria-label="прибавить">+</button>
+
+        <button class="key function sign" data-action="sign" aria-label="Сменить знак">⁺⁄₋</button>
+        <button class="key number" data-value="0">0</button>
+        <button class="key number" data-action="decimal" aria-label="запятая">,</button>
+        <button class="key equals" data-action="equals" aria-label="равно">=</button>
+      </section>
+      <div class="gesture-bar" aria-hidden="true"><span></span></div>
+    </section>
+
+    <section class="converter-view hidden" id="converter-view">
+      <div class="converter-heading">Преобразование единиц</div>
+      <button class="conversion-row" id="conversion-row"><span>Длина</span><span>›</span></button>
+      <div class="conversion-fields">
+        <label><span>Из</span><input id="convert-from" inputmode="decimal" value="1"></label>
+        <button class="swap-units" id="swap-units" aria-label="Поменять единицы местами">⇄</button>
+        <label><span>В</span><input id="convert-to" readonly value="100"></label>
+      </div>
+      <div class="unit-list" id="unit-list"></div>
+      <div class="converter-note">Быстрое преобразование единиц</div>
+      <div class="gesture-bar" aria-hidden="true"><span></span></div>
+    </section>
+
+    <section class="overlay hidden" id="modal-overlay" aria-modal="true" role="dialog" aria-labelledby="modal-title">
+      <div class="sheet" id="sheet">
+        <div class="sheet-grip"></div>
+        <div class="sheet-header">
+          <div><div class="eyebrow" id="modal-eyebrow">ВАШЕ ПРОСТРАНСТВО</div><h1 id="modal-title">Что записать?</h1></div>
+          <button class="close-button" id="modal-close" aria-label="Закрыть">×</button>
+        </div>
+        <div class="category-grid" id="category-grid">
+          <button class="category-card note" data-category="note"><span class="category-icon">✎</span><span class="category-title">Заметка</span><span class="category-sub">Мысли и идеи</span><span class="card-arrow">↗</span></button>
+          <button class="category-card goal" data-category="goal"><span class="category-icon">◎</span><span class="category-title">Цель</span><span class="category-sub">То, к чему иду</span><span class="card-arrow">↗</span></button>
+          <button class="category-card task" data-category="task"><span class="category-icon">✓</span><span class="category-title">Задача</span><span class="category-sub">Что нужно сделать</span><span class="card-arrow">↗</span></button>
+          <button class="category-card problem" data-category="problem"><span class="category-icon">◇</span><span class="category-title">Проблема</span><span class="category-sub">Разобраться и решить</span><span class="card-arrow">↗</span></button>
+        </div>
+        <div class="editor hidden" id="editor">
+          <button class="back-link" id="editor-back">← Все разделы</button>
+          <div class="editor-intro"><span class="editor-icon" id="editor-icon">✎</span><div><div class="eyebrow" id="editor-kicker">ЗАМЕТКА</div><h2 id="editor-title">Новая заметка</h2></div></div>
+          <form id="entry-form">
+            <label class="field-label" for="entry-title">Название</label>
+            <input class="text-field" id="entry-title" maxlength="72" placeholder="Напишите коротко" autocomplete="off">
+            <label class="field-label" for="entry-body">Описание</label>
+            <textarea class="text-field body-field" id="entry-body" maxlength="1200" placeholder="Добавьте подробности…"></textarea>
+            <div class="task-options hidden" id="task-options"><label><input type="checkbox" id="task-done"> Уже выполнено</label></div>
+            <button class="save-button" type="submit">Сохранить</button>
+          </form>
+        </div>
+        <div class="saved-list hidden" id="saved-list"><div class="saved-heading"><span>СОХРАНЁННОЕ</span><button id="clear-entries">Очистить</button></div><div id="entries"></div></div>
+        <p class="privacy-note" id="privacy-note">Записи сохраняются только на этом устройстве.</p>
+      </div>
+    </section>
+
+    <section class="history-layer hidden" id="history-layer" aria-modal="true" role="dialog">
+      <div class="history-panel"><div class="sheet-grip"></div><div class="history-header"><h2>История</h2><button class="close-button" id="history-close" aria-label="Закрыть">×</button></div><p class="empty-history" id="empty-history">Здесь появятся ваши вычисления</p><div id="history-list"></div></div>
+    </section>
+    <div class="toast hidden" id="toast" role="status"></div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
