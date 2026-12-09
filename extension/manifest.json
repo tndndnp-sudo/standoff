@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Chess Autoplay (Stockfish)",
+  "version": "1.0.0",
+  "description": "Autoplay for Chess.com and Lichess using a local Stockfish engine.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.chess.com/*",
+    "https://chess.com/*",
+    "https://lichess.org/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Chess Autoplay"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.chess.com/*",
+        "https://chess.com/*",
+        "https://lichess.org/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["stockfish/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

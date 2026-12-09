@@ -1,0 +1,102 @@
+{
+  "source": "stockfish@19.0.1 lite-single uci dump",
+  "uciElo": {
+    "min": 1320,
+    "max": 3190,
+    "option": "UCI_Elo"
+  },
+  "note": "One engine, 15 UCI_Elo presets. Uncapped Elo is unknown.",
+  "engines": [
+    {
+      "id": "sf-1320",
+      "name": "Stockfish 19",
+      "elo": 1320,
+      "limitStrength": true
+    },
+    {
+      "id": "sf-1400",
+      "name": "Stockfish 19",
+      "elo": 1400,
+      "limitStrength": true
+    },
+    {
+      "id": "sf-1500",
+      "name": "Stockfish 19",
+      "elo": 1500,
+      "limitStrength": true
+    },
+    {
+      "id": "sf-1600",
+      "name": "Stockfish 19",
+      "elo": 1600,
+      "limitStrength": true
+    },
+    {
+      "id": "sf-1700",
+      "name": "Stockfish 19",
+      "elo": 1700,
+      "limitStrength": true
+    },
+    {
+      "id": "sf-1800",
+      "name": "Stockfish 19",
+      "elo": 1800,
+      "limitStrength": true
+    },
+    {
+      "id": "sf-1900",
+      "name": "Stockfish 19",
+      "elo": 1900,
+      "limitStrength": true
+    },
+    {
+      "id": "sf-2000",
+      "name": "Stockfish 19",
+      "elo": 2000,
+      "limitStrength": true
+    },
+    {
+      "id": "sf-2200",
+      "name": "Stockfish 19",
+      "elo": 2200,
+      "limitStrength": true
+    },
+    {
+      "id": "sf-2400",
+      "name": "Stockfish 19",
+      "elo": 2400,
+      "limitStrength": true
+    },
+    {
+      "id": "sf-2600",
+      "name": "Stockfish 19",
+      "elo": 2600,
+      "limitStrength": true
+    },
+    {
+      "id": "sf-2800",
+      "name": "Stockfish 19",
+      "elo": 2800,
+      "limitStrength": true
+    },
+    {
+      "id": "sf-3000",
+      "name": "Stockfish 19",
+      "elo": 3000,
+      "limitStrength": true
+    },
+    {
+      "id": "sf-3190",
+      "name": "Stockfish 19",
+      "elo": 3190,
+      "limitStrength": true
+    },
+    {
+      "id": "sf-full",
+      "name": "Stockfish 19",
+      "elo": null,
+      "limitStrength": false,
+      "eloLabel": "uncapped"
+    }
+  ]
+}

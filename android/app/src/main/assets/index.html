@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chess Autoplay</title>
+  <style>
+    :root {
+      --bg: #07080c;
+      --panel: #12141c;
+      --ink: #f4efe4;
+      --muted: #8b8378;
+      --gold: #e8c547;
+      --light: #eee2c8;
+      --dark: #3a6b4a;
+      --accent: #ff5a3c;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+      font-family: ui-sans-serif, system-ui, sans-serif; overflow: hidden; }
+    #wx { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+    #fog { position: fixed; inset: 0; pointer-events: none; z-index: 4; opacity: 0;
+      background: radial-gradient(circle, rgba(180,190,200,.25), rgba(10,12,16,.55));
+      transition: opacity .6s; }
+    .wrap { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; padding: 8px; gap: 8px; }
+    h1 { margin: 0; font-size: 16px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+    .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .board-wrap { position: relative; width: min(100%, 72vh); margin: 0 auto; aspect-ratio: 1;
+      border-radius: 12px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.45);
+      animation: boardIn .7s ease; }
+    @keyframes boardIn { from { transform: scale(.92); opacity: 0; } to { transform: none; opacity: 1; } }
+    .board { width: 100%; height: 100%; display: grid; grid-template-columns: repeat(8,1fr); grid-template-rows: repeat(8,1fr); }
+    .sq { display: flex; align-items: center; justify-content: center; font-size: 7.2vw; position: relative; user-select: none; }
+    .sq.light { background: var(--light); }
+    .sq.dark { background: var(--dark); }
+    .sq.hi { outline: 3px solid var(--gold); outline-offset: -3px; }
+    .sq.dot::after { content: ""; width: 22%; height: 22%; border-radius: 50%; background: rgba(0,0,0,.28); }
+    .piece { animation: pop .18s ease; }
+    @keyframes pop { from { transform: scale(.6); } to { transform: none; } }
+    #arrow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .panel { flex: 1; overflow: auto; background: var(--panel); border-radius: 14px; padding: 10px; }
+    .row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    button, select { background: #1d2130; color: var(--ink); border: 1px solid #2c3144; border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+    button.active, .eng.active { border-color: var(--gold); color: var(--gold); }
+    .eng { display: flex; justify-content: space-between; width: 100%; margin-bottom: 4px; }
+    .eng small { color: var(--muted); }
+    .meter { height: 8px; background: #1b1e28; border-radius: 99px; overflow: hidden; }
+    .meter > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #3ddc97, var(--gold), var(--accent)); transition: width .4s; }
+    .pred { font-family: ui-monospace, monospace; color: var(--gold); min-height: 1.2em; }
+    .note { font-size: 11px; color: var(--muted); }
+    .flash { animation: flash .5s ease; }
+    @keyframes flash { 0%,100%{ filter:none;} 40%{ filter: brightness(1.8); } }
+    body.theme-classic { --light:#f0d9b5; --dark:#b58863; }
+    body.theme-green { --light:#eee2c8; --dark:#3a6b4a; }
+    body.theme-midnight { --light:#4b6584; --dark:#1e272e; }
+    body.theme-neon { --light:#2b2b4a; --dark:#111122; }
+    body.theme-ice { --light:#e8f4ff; --dark:#7f9bb3; }
+    body.theme-lava { --light:#ffd7a8; --dark:#7a2e0e; }
+    body.theme-neon .sq.light { box-shadow: inset 0 0 12px #6e5cff; }
+  </style>
+</head>
+<body class="theme-green">
+<canvas id="wx"></canvas>
+<div id="fog"></div>
+<div class="wrap">
+  <div>
+    <h1>Chess Autoplay</h1>
+    <div class="sub">локальная доска · Stockfish 19 · 15 пресетов Elo</div>
+  </div>
+  <div class="board-wrap" id="boardWrap">
+    <div class="board" id="board"></div>
+    <svg id="arrow" viewBox="0 0 8 8" preserveAspectRatio="none"></svg>
+  </div>
+  <div class="panel">
+    <div class="row">
+      <button id="btnNew">Новая партия</button>
+      <button id="btnFlip">Перевернуть</button>
+      <button id="btnAuto" class="active">Авто: выкл</button>
+    </div>
+    <div class="note">Тема</div>
+    <div class="row" id="themes"></div>
+    <div class="note">Погода (только картинка, на оценку не влияет)</div>
+    <div class="row" id="weather"></div>
+    <div class="note">Предсказание хода соперника</div>
+    <div class="pred" id="pred">—</div>
+    <div class="note" style="margin-top:8px">Корреляция с движком</div>
+    <div class="meter"><i id="bar"></i></div>
+    <div class="note" id="fair">мало ходов для оценки</div>
+    <div class="note" style="margin-top:8px">Пресеты (один движок, разный UCI_Elo)</div>
+    <div id="engs"></div>
+  </div>
+</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
