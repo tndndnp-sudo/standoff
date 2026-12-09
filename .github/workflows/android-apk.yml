@@ -56,11 +56,16 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
+          import re
           log = Path('gradle-build.log')
           if log.exists():
-              lines = log.read_text(errors='replace').splitlines()[-45:]
-              message = '\\n'.join(lines).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
-              print(f'::error title=Gradle build log tail::{message}')
+              lines = log.read_text(errors='replace').splitlines()
+              marker = re.compile(r'FAILURE:|What went wrong:|Execution failed for task|Could not (?:resolve|find|download)|> Task .* FAILED|Caused by:|error:', re.I)
+              details = [line for line in lines if marker.search(line)][-25:]
+              if not details:
+                  details = lines[-12:]
+              message = '\\n'.join(details).replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+              print(f'::error title=Gradle failure summary::{message}')
           else:
               print('::error::Gradle did not create its build log.')
           PY
