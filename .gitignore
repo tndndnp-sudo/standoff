@@ -1,0 +1,13 @@
+node_modules/
+extension/stockfish/
+android/app/src/main/assets/stockfish/
+android/app/src/main/assets/vendor/
+android/app/src/main/assets/engines.json
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/.idea/
+.cache/
+.local/
+.arena/

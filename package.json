@@ -1,0 +1,14 @@
+{
+  "name": "chess-autoplay",
+  "version": "1.0.0",
+  "description": "Autoplay extension for Chess.com / Lichess with local Stockfish",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/boardReader.test.js tests/autoplay.test.js tests/engine.test.js tests/engines.test.js",
+    "build": "node scripts/build.js"
+  },
+  "dependencies": {
+    "chess.js": "1.4.0",
+    "stockfish": "19.0.1"
+  }
+}

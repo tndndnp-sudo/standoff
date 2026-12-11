@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>stockfish</title></head>
+<body>
+<script>
+(function () {
+  var worker;
+  var pending = null;
+  try {
+    worker = new Worker("stockfish/stockfish-19-lite-single.js");
+  } catch (e) {
+    if (window.EngineBridge) EngineBridge.onLine("error worker " + e);
+    return;
+  }
+  function send(cmd) { worker.postMessage(cmd); }
+
+  function parseLines(lines) {
+    var pvs = {};
+    var bestmove = null, ponder = null;
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      var bm = String(line).match(/bestmove\s+(\S+)(?:\s+ponder\s+(\S+))?/);
+      if (bm) { bestmove = bm[1]; ponder = bm[2] || null; }
+      var mpv = String(line).match(/\bmultipv\s+(\d+)/);
+      var score = String(line).match(/\bscore\s+(cp|mate)\s+(-?\d+)/);
+      var pv = String(line).match(/\bpv\s+(.+)$/);
+      var depth = String(line).match(/\bdepth\s+(\d+)/);
+      if (mpv && pv) {
+        pvs[mpv[1]] = {
+          multipv: Number(mpv[1]),
+          scoreType: score ? score[1] : null,
+          score: score ? Number(score[2]) : null,
+          pv: pv[1].trim().split(/\s+/),
+          depth: depth ? Number(depth[1]) : null
+        };
+      }
+    }
+    var list = [];
+    Object.keys(pvs).sort(function (a, b) { return Number(a) - Number(b); }).forEach(function (k) {
+      list.push(pvs[k]);
+    });
+    return { bestmove: bestmove, ponder: ponder, pvs: list };
+  }
+
+  worker.onmessage = function (ev) {
+    var line = String(ev.data);
+    if (window.EngineBridge) EngineBridge.onLine(line);
+    if (!pending) return;
+    pending.lines.push(line);
+    if (/bestmove\s+\S+/.test(line)) {
+      var result = parseLines(pending.lines);
+      result.token = pending.spec.token || null;
+      if (window.EngineBridge) EngineBridge.onResult(JSON.stringify(result));
+      pending = null;
+    }
+  };
+  worker.onerror = function (e) {
+    if (window.EngineBridge) EngineBridge.onLine("error " + (e.message || "worker"));
+    pending = null;
+  };
+
+  window.__analyze = function (spec) {
+    if (typeof spec === "string") {
+      try { spec = JSON.parse(spec); } catch (e) { return; }
+    }
+    pending = { spec: spec, lines: [] };
+    var mpv = spec.multipv || 3;
+    send("setoption name MultiPV value " + mpv);
+    if (spec.limitStrength) {
+      send("setoption name UCI_LimitStrength value true");
+      send("setoption name UCI_Elo value " + spec.elo);
+    } else {
+      send("setoption name UCI_LimitStrength value false");
+    }
+    send("position fen " + spec.fen);
+    send("go depth " + (spec.depth || 12));
+  };
+  window.__uci = function (cmd) { send(cmd); };
+  send("uci");
+})();
+</script>
+</body>
+</html>

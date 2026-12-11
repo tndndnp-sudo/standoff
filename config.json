@@ -1,0 +1,43 @@
+{
+  "name": "chess-autoplay",
+  "version": "1.0.0",
+  "note": "Build-dependent values live here. Do not invent game-site internals beyond what is listed.",
+  "engine": {
+    "package": "stockfish",
+    "npmVersion": "19.0.1",
+    "flavor": "lite-single",
+    "files": ["stockfish-19-lite-single.js", "stockfish-19-lite-single.wasm"],
+    "source": "npm package stockfish@19.0.1 (node_modules/stockfish/bin/)",
+    "bundledBy": "npm run build copies files into extension/stockfish/ and android/app/src/main/assets/stockfish/"
+  },
+  "android": {
+    "applicationId": "com.chessautoplay.app",
+    "minSdk": 24,
+    "compileSdk": 34,
+    "targetSdk": 34,
+    "source": "android/ (WebView + local Stockfish WASM). APK is assembled by Gradle/Android Studio or GitHub Actions, not in this sandbox (no JDK).",
+    "engines": "15 Stockfish 19 UCI_Elo presets (1320–3190 from uci dump) + uncapped. Not 15 different programs."
+  },
+  "chesslib": {
+    "package": "chess.js",
+    "npmVersion": "1.4.0",
+    "source": "npm",
+    "usedBy": "Node tests and src/autoplay.js. Not bundled into the extension content script."
+  },
+  "defaults": {
+    "depth": 12,
+    "delayMs": 800,
+    "userColor": "auto",
+    "pollMs": 600
+  },
+  "sites": {
+    "chesscom": {
+      "hosts": ["www.chess.com", "chess.com"],
+      "selectors": "best-effort, not verified against a live page in this environment"
+    },
+    "lichess": {
+      "hosts": ["lichess.org"],
+      "selectors": "best-effort, not verified against a live page in this environment"
+    }
+  }
+}

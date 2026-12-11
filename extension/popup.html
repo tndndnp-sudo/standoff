@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<style>
+  body { font-family: system-ui, sans-serif; width: 260px; padding: 12px; }
+  h1 { font-size: 15px; margin: 0 0 10px; }
+  label { display: block; margin: 8px 0; font-size: 13px; }
+  input[type=number], select { width: 100%; padding: 4px; }
+  .row { display: flex; align-items: center; gap: 8px; }
+  .hint { font-size: 11px; color: #666; margin-top: 8px; }
+</style>
+</head>
+<body>
+  <h1>Chess Autoplay</h1>
+  <label class="row"><input type="checkbox" id="enabled"> Авто-ход включён</label>
+  <label>Глубина Stockfish <input type="number" id="depth" min="1" max="30" value="12"></label>
+  <label>Задержка перед ходом, мс <input type="number" id="delayMs" min="0" max="10000" step="100" value="800"></label>
+  <label>Ваш цвет
+    <select id="userColor">
+      <option value="auto">Авто (по ориентации доски)</option>
+      <option value="w">Белые</option>
+      <option value="b">Чёрные</option>
+    </select>
+  </label>
+  <div class="hint">Движок работает локально (Stockfish lite). Открой партию на Chess.com или Lichess и включи авто-ход.</div>
+<script src="popup.js"></script>
+</body>
+</html>
